@@ -2,36 +2,178 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Building the Future with Software Engineering</title>
-<script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #020617; color: #fff; overflow: hidden; height: 100vh; }
+  /* ==================== BASE STYLES & VARIABLES ==================== */
+  :root {
+    --bg-dark: #020617;
+    --text-main: #ffffff;
+    --cyan: #22d3ee;
+    --cyan-dark: #06b6d4;
+    --purple: #c084fc;
+    --purple-dark: #a855f7;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --amber-dark: #f59e0b;
+    --rose: #fb7185;
+    
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+  }
 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body { 
+    font-family: 'Inter', sans-serif; 
+    background: var(--bg-dark); 
+    color: var(--text-main); 
+    overflow: hidden; 
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    /* Prevent pull-to-refresh on mobile */
+    overscroll-behavior-y: contain; 
+  }
+
+  /* ==================== TYPOGRAPHY & UTILITIES ==================== */
+  .title-hero { font-size: 5rem; font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; }
+  .title-section { font-size: 3.75rem; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { font-size: 1.875rem; font-weight: 300; color: var(--slate-300); line-height: 1.6; }
+  .text-gradient { background: linear-gradient(90deg, var(--cyan-dark), var(--purple-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  
+  .text-center { text-align: center; }
+  .text-light { color: var(--slate-300); }
+  .text-muted { color: var(--slate-400); }
+  .text-darker { color: var(--slate-500); }
+  .text-white { color: var(--text-main); }
+  
+  .text-cyan { color: var(--cyan); }
+  .text-purple { color: var(--purple); }
+  .text-green { color: var(--green); }
+  .text-amber { color: var(--amber); }
+  .text-rose { color: var(--rose); }
+
+  .fw-light { font-weight: 300; }
+  .fw-medium { font-weight: 500; }
+  .fw-bold { font-weight: 700; }
+
+  .text-xs { font-size: 0.75rem; }
+  .text-sm { font-size: 0.875rem; }
+  .text-base { font-size: 1rem; }
+  .text-lg { font-size: 1.125rem; }
+  .text-xl { font-size: 1.25rem; }
+  .text-2xl { font-size: 1.5rem; }
+
+  .overline { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ==================== LAYOUT ==================== */
+  .max-w-lg { max-width: 1024px; width: 100%; margin: 0 auto; }
+  .max-w-md { max-width: 896px; width: 100%; margin: 0 auto; }
+  .max-w-sm { max-width: 768px; width: 100%; margin: 0 auto; }
+
+  .flex-col { display: flex; flex-direction: column; }
+  .flex-row { display: flex; align-items: center; }
+  .flex-center { display: flex; align-items: center; justify-content: center; }
+  .flex-col-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .flex-wrap { display: flex; flex-wrap: wrap; }
+  .align-start { align-items: flex-start; }
+  
+  .gap-xs { gap: 0.5rem; }
+  .gap-sm { gap: 0.75rem; }
+  .gap-md { gap: 1rem; }
+  .gap-lg { gap: 1.5rem; }
+  .gap-xl { gap: 2rem; }
+
+  .mb-sm { margin-bottom: 0.5rem; }
+  .mb-md { margin-bottom: 1rem; }
+  .mb-lg { margin-bottom: 1.5rem; }
+  .mb-xl { margin-bottom: 2.5rem; }
+  .mb-2xl { margin-bottom: 3rem; }
+  .mt-xs { margin-top: 0.25rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  
+  .layout-challenges { display: flex; flex-direction: column; gap: 1rem; }
+  .challenge-row { display: flex; align-items: center; gap: 2rem; width: 100%; }
+  .challenge-col-1 { width: 25%; }
+  .challenge-col-2 { width: 40%; }
+  .challenge-col-3 { width: 33%; }
+
+  /* ==================== COMPONENTS ==================== */
+  .tag {
+    display: inline-block; padding: 6px 16px; border-radius: 9999px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .tag-cyan { background: rgba(6,182,212,0.15); color: var(--cyan); }
+  .tag-purple { background: rgba(168,85,247,0.15); color: var(--purple); }
+  .tag-green { background: rgba(74,222,128,0.15); color: var(--green); }
+  .tag-amber { background: rgba(251,191,36,0.15); color: var(--amber); }
+  .tag-rose { background: rgba(251,113,133,0.15); color: var(--rose); }
+
+  .card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 28px 32px;
+    transition: all 0.3s ease;
+  }
+  .card-border-amber { border-color: rgba(251,191,36,0.2); }
+  .card-border-cyan { border-color: rgba(6,182,212,0.2); }
+  .card-border-purple { border-color: rgba(168,85,247,0.2); }
+  .card-border-green { border-color: rgba(74,222,128,0.2); }
+
+  .icon-box { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .icon-box-sm { width: 40px; height: 40px; border-radius: 8px; }
+  .icon-box-md { width: 48px; height: 48px; border-radius: 12px; }
+  .icon-box-lg { width: 56px; height: 56px; border-radius: 16px; }
+  
+  .bg-cyan-light { background: rgba(6,182,212,0.1); }
+  .bg-purple-light { background: rgba(168,85,247,0.1); }
+  .bg-green-light { background: rgba(74,222,128,0.1); }
+  .bg-amber-light { background: rgba(251,191,36,0.1); }
+  .bg-rose-light { background: rgba(251,113,133,0.1); }
+
+  .list-spaced { display: flex; flex-direction: column; gap: 1rem; list-style: none; }
+  .list-item { display: flex; align-items: flex-start; gap: 0.75rem; }
+
+  /* ==================== PRESENTATION ENGINE ==================== */
   .slide { 
     position: absolute; inset: 0; 
     display: flex; flex-direction: column; 
     justify-content: center; align-items: center;
-    padding: 60px 80px;
-    opacity: 0; transform: translateX(60px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 0; 
+    /* Initial state hidden off-screen (handled by JS multi-axis engine now) */
     pointer-events: none;
+    overflow: hidden;
   }
-  .slide.active { opacity: 1; transform: translateX(0); pointer-events: all; }
-  .slide.exit-left { opacity: 0; transform: translateX(-60px); }
+  /* The active slide receives styles from JS, but defaults to visible here */
+  .slide.active { opacity: 1; transform: translateX(0) translateY(0); pointer-events: all; }
+  
+  /* BASE Scaler Container (Defaults to 16:9 Desktop dimensions) */
+  .slide-scaler {
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    transform-origin: center center;
+    position: absolute;
+    /* Dimensions and margins are dynamically injected by JS */
+  }
 
   .slide-number {
     position: absolute; top: 32px; right: 48px;
-    font-size: 14px; font-weight: 500; color: #64748b;
-    letter-spacing: 0.05em;
+    font-size: 14px; font-weight: 500; color: var(--slate-500);
+    letter-spacing: 0.05em; z-index: 10;
   }
 
+  /* Navigation & UI */
   .progress-bar {
     position: fixed; bottom: 0; left: 0; height: 3px;
-    background: linear-gradient(90deg, #06b6d4, #a855f7);
+    background: linear-gradient(90deg, var(--cyan-dark), var(--purple-dark));
     transition: width 0.4s ease; z-index: 100;
   }
 
@@ -44,8 +186,7 @@
     background: #334155; cursor: pointer;
     transition: all 0.3s ease; border: none; padding: 0;
   }
-  .nav-dot.active { background: #06b6d4; transform: scale(1.4); }
-  .nav-dot:hover { background: #64748b; }
+  .nav-dot.active { background: var(--cyan-dark); transform: scale(1.4); }
 
   .nav-arrows {
     position: fixed; bottom: 32px; right: 48px;
@@ -54,29 +195,26 @@
   .nav-btn {
     width: 48px; height: 48px; border-radius: 12px;
     background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-    color: #94a3b8; cursor: pointer; display: flex;
-    align-items: center; justify-content: center;
-    transition: all 0.2s ease;
+    color: var(--slate-400); cursor: pointer; display: flex;
+    align-items: center; justify-content: center; transition: all 0.2s ease;
   }
-  .nav-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
 
-  .tag {
-    display: inline-block; padding: 6px 16px; border-radius: 9999px;
-    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  .mini-keyboard {
+    position: fixed; bottom: 32px; left: 48px; z-index: 100;
+    font-size: 12px; color: var(--slate-600); display: flex; align-items: center; gap: 8px;
   }
-  .tag-cyan { background: rgba(6,182,212,0.15); color: #22d3ee; }
-  .tag-purple { background: rgba(168,85,247,0.15); color: #c084fc; }
-  .tag-green { background: rgba(74,222,128,0.15); color: #4ade80; }
-  .tag-amber { background: rgba(251,191,36,0.15); color: #fbbf24; }
-  .tag-rose { background: rgba(251,113,133,0.15); color: #fb7185; }
-
-  .card {
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px; padding: 28px 32px;
-    transition: all 0.3s ease;
+  .mini-keyboard kbd {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 2px 8px; font-family: 'Inter', sans-serif; font-size: 11px;
   }
-  .card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
 
+  /* Hide UI elements automatically on touch devices */
+  @media (hover: none) and (pointer: coarse) {
+    .nav-arrows { display: none !important; }
+    .mini-keyboard { display: none !important; }
+  }
+
+  /* Effects */
   .glow-cyan { text-shadow: 0 0 40px rgba(6,182,212,0.3); }
   .glow-purple { text-shadow: 0 0 40px rgba(168,85,247,0.3); }
 
@@ -88,41 +226,26 @@
     background-size: 60px 60px;
   }
 
-  .bg-glow-1 {
-    position: fixed; top: -200px; right: -200px; width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(6,182,212,0.08), transparent 70%);
-    pointer-events: none; z-index: 0;
-  }
-  .bg-glow-2 {
-    position: fixed; bottom: -200px; left: -200px; width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(168,85,247,0.06), transparent 70%);
-    pointer-events: none; z-index: 0;
-  }
-
-  .timeline-line {
-    width: 3px; background: linear-gradient(to bottom, #06b6d4, #a855f7);
-    border-radius: 999px;
-  }
-
-  .sdlc-step { position: relative; padding-left: 40px; }
+  .sdlc-step { position: relative; padding-left: 40px; padding-top: 0.75rem; padding-bottom: 0.75rem; }
   .sdlc-step::before {
-    content: ''; position: absolute; left: 0; top: 8px;
+    content: ''; position: absolute; left: 0; top: 18px;
     width: 16px; height: 16px; border-radius: 50%;
-    border: 2px solid #06b6d4; background: #020617;
+    border: 2px solid var(--cyan-dark); background: var(--bg-dark);
   }
   .sdlc-step::after {
-    content: ''; position: absolute; left: 7px; top: 24px;
-    width: 2px; height: calc(100% - 8px);
-    background: rgba(6,182,212,0.2);
+    content: ''; position: absolute; left: 7px; top: 34px;
+    width: 2px; height: calc(100% - 8px); background: rgba(6,182,212,0.2);
   }
   .sdlc-step:last-child::after { display: none; }
+  .sdlc-grid { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4rem; row-gap: 0.75rem;}
 
   .table-row {
-    display: grid; grid-template-columns: 1fr 2fr; gap: 16px;
-    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   .table-row:last-child { border-bottom: none; }
 
+  /* Animations */
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
@@ -132,535 +255,586 @@
   .slide.active .anim-3 { animation: fadeInUp 0.5s 0.3s both; }
   .slide.active .anim-4 { animation: fadeInUp 0.5s 0.4s both; }
   .slide.active .anim-5 { animation: fadeInUp 0.5s 0.5s both; }
-  .slide.active .anim-6 { animation: fadeInUp 0.5s 0.6s both; }
-  .slide.active .anim-7 { animation: fadeInUp 0.5s 0.7s both; }
 
-  .mini-keyboard {
-    position: fixed; bottom: 32px; left: 48px; z-index: 100;
-    font-size: 12px; color: #475569; display: flex; align-items: center; gap: 8px;
-  }
-  .mini-keyboard kbd {
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 4px; padding: 2px 8px; font-family: 'Inter', sans-serif; font-size: 11px;
+
+  /* ==================== 19.5:9 PORTRAIT CSS ADJUSTMENTS ==================== */
+  /* JS flips the canvas to 720x1560. This CSS makes sure items fit nicely. */
+  @media (orientation: portrait) {
+    /* Compress Layout Widths to fit 720px canvas */
+    .max-w-lg, .max-w-md, .max-w-sm { max-width: 640px; width: 100%; }
+
+    /* Adjust Global Typography for tall canvas */
+    .title-hero { font-size: 3.75rem; line-height: 1.1; margin-bottom: 2rem; }
+    .title-section { font-size: 3rem; line-height: 1.15; margin-bottom: 2rem; }
+    .subtitle { font-size: 1.5rem; margin-bottom: 2.5rem; }
+    
+    .slide-number { top: 32px; right: 32px; font-size: 16px; }
+    .nav-dots { right: 16px; }
+
+    /* Vertical stacking of grids inside 720px width */
+    .grid-2 { grid-template-columns: 1fr; gap: 1.25rem; }
+    .grid-3 { grid-template-columns: 1fr; gap: 1.25rem; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+
+    .card { padding: 24px 28px; }
+
+    /* S5: Evolution List items alignment */
+    .list-item { align-items: center; }
+
+    /* S6: SDLC tighter vertical fit */
+    .sdlc-grid { grid-template-columns: 1fr; row-gap: 0.5rem; }
+    .sdlc-step { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .sdlc-step::after { top: 24px; }
+
+    /* S7: Challenges Alignment */
+    .challenge-row { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .challenge-col-1, .challenge-col-2, .challenge-col-3 { width: 100%; }
+
+    /* S8: Tech Stack (horizontal chips) */
+    .slide[data-slide="7"] .flex-col { flex-direction: row; flex-wrap: wrap; gap: 0.75rem; }
+    .slide[data-slide="7"] .card { width: calc(50% - 0.375rem); padding: 20px; flex-direction: column; text-align: center; gap: 0.5rem;}
+    
+    /* S9: AI Revolution */
+    .slide[data-slide="8"] .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+
+    /* S15: Last Slide Alignment */
+    .icon-box-lg { width: 72px; height: 72px; }
+    .slide[data-slide="15"] .flex-row.flex-center { flex-direction: column; gap: 1rem; }
+    .slide[data-slide="15"] .separator-dot { display: none; }
   }
 </style>
 </head>
 <body>
 
 <div class="bg-grid"></div>
-<div class="bg-glow-1"></div>
-<div class="bg-glow-2"></div>
 <div class="progress-bar" id="progressBar"></div>
 
-<!-- NAV DOTS -->
 <div class="nav-dots" id="navDots"></div>
 
-<!-- NAV ARROWS -->
 <div class="nav-arrows">
-  <button class="nav-btn" onclick="prevSlide()" aria-label="Previous slide">
+  <button class="nav-btn" onclick="prevSlide('x')" aria-label="Previous slide">
     <i data-lucide="chevron-left" style="width:20px;height:20px"></i>
   </button>
-  <button class="nav-btn" onclick="nextSlide()" aria-label="Next slide">
+  <button class="nav-btn" onclick="nextSlide('x')" aria-label="Next slide">
     <i data-lucide="chevron-right" style="width:20px;height:20px"></i>
   </button>
 </div>
 
-<!-- KEYBOARD HINT -->
 <div class="mini-keyboard">
-  <kbd>←</kbd> <kbd>→</kbd> to navigate
+  <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to navigate
 </div>
 
-<!-- ==================== SLIDES ==================== -->
-
-<!-- SLIDE 1: TITLE -->
 <div class="slide active" data-slide="0">
-  <div class="slide-number">01 / 16</div>
-  <div class="text-center max-w-5xl">
-    <div class="anim-1 mb-6">
-      <span class="tag tag-cyan">Presentation Report</span>
-    </div>
-    <h1 class="anim-2 text-6xl md:text-8xl font-bold tracking-tight leading-[0.95] mb-8 glow-cyan">
-      Building the Future<br>with <span style="background:linear-gradient(90deg,#06b6d4,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Software Engineering</span>
-    </h1>
-    <p class="anim-3 text-xl md:text-2xl text-slate-400 font-light mb-12">
-      Presented By: <span class="text-white font-medium">Asjad & Mahad Nawaz</span>
-    </p>
-    <div class="anim-4 flex items-center justify-center gap-3 text-slate-500 text-lg">
-      <i data-lucide="calendar" style="width:18px;height:18px"></i>
-      May 20, 2026
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 2: EXECUTIVE SUMMARY -->
-<div class="slide" data-slide="1">
-  <div class="slide-number">02 / 16</div>
-  <div class="max-w-5xl w-full">
-    <span class="tag tag-cyan anim-1 mb-6 inline-block">Overview</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Executive Summary</h2>
-    <p class="anim-3 text-2xl md:text-3xl text-slate-300 font-light leading-relaxed mb-10">
-      Software engineering drives modern technological innovation — from the software development lifecycle to emerging AI technologies and career opportunities in one of the world's <span class="text-cyan-400 font-medium">fastest-growing fields</span>.
-    </p>
-    <div class="anim-4 flex flex-wrap gap-3">
-      <span class="tag tag-purple">Banking</span>
-      <span class="tag tag-green">Healthcare</span>
-      <span class="tag tag-amber">E-Commerce</span>
-      <span class="tag tag-cyan">AI</span>
-      <span class="tag tag-rose">Social Media</span>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 3: WHAT IS SE -->
-<div class="slide" data-slide="2">
-  <div class="slide-number">03 / 16</div>
-  <div class="max-w-5xl w-full">
-    <span class="tag tag-purple anim-1 mb-6 inline-block">Introduction</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">What is Software Engineering?</h2>
-    <p class="anim-3 text-2xl md:text-3xl text-slate-300 font-light leading-relaxed mb-10">
-      The systematic process of <span class="text-white font-medium">designing, developing, testing,</span> and <span class="text-white font-medium">maintaining</span> software systems to solve real-world problems efficiently.
-    </p>
-    <div class="anim-4 grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="card text-center">
-        <div class="text-3xl font-bold text-cyan-400 mb-2">01</div>
-        <div class="text-sm text-slate-400">Requirement Analysis</div>
+  <div class="slide-scaler">
+    <div class="slide-number">01 / 16</div>
+    <div class="text-center max-w-lg">
+      <div class="anim-1 mb-xl">
+        <span class="tag tag-cyan">Presentation Report</span>
       </div>
-      <div class="card text-center">
-        <div class="text-3xl font-bold text-purple-400 mb-2">02</div>
-        <div class="text-sm text-slate-400">Architectural Design</div>
-      </div>
-      <div class="card text-center">
-        <div class="text-3xl font-bold text-green-400 mb-2">03</div>
-        <div class="text-sm text-slate-400">Quality Assurance</div>
-      </div>
-      <div class="card text-center">
-        <div class="text-3xl font-bold text-amber-400 mb-2">04</div>
-        <div class="text-sm text-slate-400">Maintenance Planning</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 4: INDUSTRY IMPACT -->
-<div class="slide" data-slide="3">
-  <div class="slide-number">04 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-green anim-1 mb-6 inline-block">Impact</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Industry Impact</h2>
-    <div class="anim-3 space-y-1">
-      <div class="table-row">
-        <div class="flex items-center gap-3"><i data-lucide="landmark" style="width:22px;height:22px" class="text-cyan-400"></i><span class="text-xl font-semibold">Banking</span></div>
-        <div class="text-lg text-slate-400">Secure transactions, mobile banking, fraud detection</div>
-      </div>
-      <div class="table-row">
-        <div class="flex items-center gap-3"><i data-lucide="heart-pulse" style="width:22px;height:22px" class="text-rose-400"></i><span class="text-xl font-semibold">Healthcare</span></div>
-        <div class="text-lg text-slate-400">Electronic health records, diagnostics, telemedicine</div>
-      </div>
-      <div class="table-row">
-        <div class="flex items-center gap-3"><i data-lucide="shopping-cart" style="width:22px;height:22px" class="text-amber-400"></i><span class="text-xl font-semibold">E-Commerce</span></div>
-        <div class="text-lg text-slate-400">Inventory management, payment gateways, recommendations</div>
-      </div>
-      <div class="table-row">
-        <div class="flex items-center gap-3"><i data-lucide="brain" style="width:22px;height:22px" class="text-purple-400"></i><span class="text-xl font-semibold">AI Applications</span></div>
-        <div class="text-lg text-slate-400">ML models, NLP, predictive analytics</div>
-      </div>
-      <div class="table-row">
-        <div class="flex items-center gap-3"><i data-lucide="message-circle" style="width:22px;height:22px" class="text-green-400"></i><span class="text-xl font-semibold">Social Media</span></div>
-        <div class="text-lg text-slate-400">Content delivery, real-time messaging, engagement algorithms</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 5: EVOLUTION -->
-<div class="slide" data-slide="4">
-  <div class="slide-number">05 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-amber anim-1 mb-6 inline-block">Evolution</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-12">Then vs. Now</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="card" style="border-color:rgba(251,191,36,0.2)">
-        <div class="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-4">1960s Era</div>
-        <ul class="space-y-4 text-lg text-slate-300">
-          <li class="flex items-start gap-3"><i data-lucide="x-circle" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-amber-500"></i>High error rates, limited debugging</li>
-          <li class="flex items-start gap-3"><i data-lucide="x-circle" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-amber-500"></i>Monolithic architectures</li>
-          <li class="flex items-start gap-3"><i data-lucide="x-circle" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-amber-500"></i>Hardware-constrained environments</li>
-          <li class="flex items-start gap-3"><i data-lucide="x-circle" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-amber-500"></i>Minimal abstraction layers</li>
-        </ul>
-      </div>
-      <div class="card" style="border-color:rgba(6,182,212,0.2)">
-        <div class="text-sm font-semibold text-cyan-400 uppercase tracking-wider mb-4">Modern Era</div>
-        <ul class="space-y-4 text-lg text-slate-300">
-          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-cyan-400"></i>AI & ML integration</li>
-          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-cyan-400"></i>Cloud & distributed systems</li>
-          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-cyan-400"></i>Zero-trust cybersecurity</li>
-          <li class="flex items-start gap-3"><i data-lucide="check-circle-2" style="width:20px;height:20px;flex-shrink:0;margin-top:4px" class="text-cyan-400"></i>CI/CD automated pipelines</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 6: SDLC -->
-<div class="slide" data-slide="5">
-  <div class="slide-number">06 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-cyan anim-1 mb-6 inline-block">Framework</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Software Development Life Cycle</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-3">
-      <div class="sdlc-step py-3">
-        <div class="text-cyan-400 font-bold text-sm mb-1">PHASE 1</div>
-        <div class="text-xl font-semibold">Requirement Analysis</div>
-        <div class="text-sm text-slate-500 mt-1">Gathering functional & non-functional requirements</div>
-      </div>
-      <div class="sdlc-step py-3">
-        <div class="text-cyan-400 font-bold text-sm mb-1">PHASE 2</div>
-        <div class="text-xl font-semibold">Planning</div>
-        <div class="text-sm text-slate-500 mt-1">Scope, resources, timelines, risk assessment</div>
-      </div>
-      <div class="sdlc-step py-3">
-        <div class="text-purple-400 font-bold text-sm mb-1">PHASE 3</div>
-        <div class="text-xl font-semibold">Design</div>
-        <div class="text-sm text-slate-500 mt-1">Architecture, database schemas, UI mockups</div>
-      </div>
-      <div class="sdlc-step py-3">
-        <div class="text-purple-400 font-bold text-sm mb-1">PHASE 4</div>
-        <div class="text-xl font-semibold">Development</div>
-        <div class="text-sm text-slate-500 mt-1">Writing code based on design specifications</div>
-      </div>
-      <div class="sdlc-step py-3">
-        <div class="text-green-400 font-bold text-sm mb-1">PHASE 5</div>
-        <div class="text-xl font-semibold">Testing</div>
-        <div class="text-sm text-slate-500 mt-1">Unit, integration, system, UAT tests</div>
-      </div>
-      <div class="sdlc-step py-3">
-        <div class="text-green-400 font-bold text-sm mb-1">PHASE 6</div>
-        <div class="text-xl font-semibold">Deployment</div>
-        <div class="text-sm text-slate-500 mt-1">Release to production with monitoring</div>
-      </div>
-      <div class="sdlc-step py-3 md:col-span-2 md:max-w-md">
-        <div class="text-amber-400 font-bold text-sm mb-1">PHASE 7</div>
-        <div class="text-xl font-semibold">Maintenance</div>
-        <div class="text-sm text-slate-500 mt-1">Support, bug fixes, optimization, updates</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 7: METHODOLOGIES -->
-<div class="slide" data-slide="6">
-  <div class="slide-number">07 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-purple anim-1 mb-6 inline-block">Methodologies</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Development Approaches</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="card">
-        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-5">
-          <i data-lucide="arrow-down" style="width:24px;height:24px" class="text-cyan-400"></i>
-        </div>
-        <h3 class="text-2xl font-bold mb-3">Waterfall</h3>
-        <p class="text-slate-400 text-base leading-relaxed">Linear, sequential approach. Each phase completes before the next begins. Best for stable requirements and regulatory compliance.</p>
-      </div>
-      <div class="card" style="border-color:rgba(168,85,247,0.2)">
-        <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-5">
-          <i data-lucide="refresh-cw" style="width:24px;height:24px" class="text-purple-400"></i>
-        </div>
-        <h3 class="text-2xl font-bold mb-3">Agile</h3>
-        <p class="text-slate-400 text-base leading-relaxed">Iterative and incremental. Emphasizes flexibility, rapid delivery, and continuous stakeholder feedback for dynamic markets.</p>
-      </div>
-      <div class="card" style="border-color:rgba(74,222,128,0.2)">
-        <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-5">
-          <i data-lucide="infinity" style="width:24px;height:24px" class="text-green-400"></i>
-        </div>
-        <h3 class="text-2xl font-bold mb-3">DevOps</h3>
-        <p class="text-slate-400 text-base leading-relaxed">Integrates Dev & Ops teams. Automation, continuous delivery, and rapid deployment cycles reduce time-to-market.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 8: TECH STACK -->
-<div class="slide" data-slide="7">
-  <div class="slide-number">08 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-green anim-1 mb-6 inline-block">Technology</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Core Tech Stack</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div>
-        <div class="text-sm font-bold text-cyan-400 uppercase tracking-wider mb-4">Frontend</div>
-        <div class="space-y-3">
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-slate-600">⟨/⟩</span><div><div class="font-semibold">HTML</div><div class="text-sm text-slate-500">Structural markup</div></div></div>
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-blue-400">#</span><div><div class="font-semibold">CSS</div><div class="text-sm text-slate-500">Styling & responsive</div></div></div>
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-amber-400">JS</span><div><div class="font-semibold">JavaScript</div><div class="text-sm text-slate-500">Client-side logic</div></div></div>
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-cyan-400">⚛</span><div><div class="font-semibold">React</div><div class="text-sm text-slate-500">Component-based UI</div></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="text-sm font-bold text-purple-400 uppercase tracking-wider mb-4">Backend</div>
-        <div class="space-y-3">
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-yellow-400">Py</span><div><div class="font-semibold">Python</div><div class="text-sm text-slate-500">AI/ML library support</div></div></div>
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-red-400">☕</span><div><div class="font-semibold">Java</div><div class="text-sm text-slate-500">Enterprise-grade</div></div></div>
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-green-400">n.</span><div><div class="font-semibold">Node.js</div><div class="text-sm text-slate-500">Event-driven runtime</div></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="text-sm font-bold text-green-400 uppercase tracking-wider mb-4">Database</div>
-        <div class="space-y-3">
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-blue-500">SQL</span><div><div class="font-semibold">MySQL</div><div class="text-sm text-slate-500">Relational, structured data</div></div></div>
-          <div class="card flex items-center gap-4"><span class="text-2xl font-bold text-green-500">MDB</span><div><div class="font-semibold">MongoDB</div><div class="text-sm text-slate-500">NoSQL, flexible schemas</div></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 9: AI IN SE -->
-<div class="slide" data-slide="8">
-  <div class="slide-number">09 / 16</div>
-  <div class="max-w-5xl w-full">
-    <span class="tag tag-cyan anim-1 mb-6 inline-block">AI Revolution</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">AI in Software Development</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="card">
-        <i data-lucide="code-2" style="width:28px;height:28px" class="text-cyan-400 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Code Generation</h3>
-        <p class="text-slate-400">AI-powered boilerplate, completions, and accelerated velocity</p>
-      </div>
-      <div class="card">
-        <i data-lucide="bug" style="width:28px;height:28px" class="text-rose-400 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Bug Detection</h3>
-        <p class="text-slate-400">Automated vulnerability and logical error identification</p>
-      </div>
-      <div class="card">
-        <i data-lucide="test-tubes" style="width:28px;height:28px" class="text-green-400 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Test Automation</h3>
-        <p class="text-slate-400">Intelligent test generation with coverage optimization</p>
-      </div>
-      <div class="card">
-        <i data-lucide="message-square" style="width:28px;height:28px" class="text-purple-400 mb-3"></i>
-        <h3 class="text-xl font-bold mb-2">Chatbot Development</h3>
-        <p class="text-slate-400">NLP frameworks for conversational interfaces</p>
-      </div>
-    </div>
-    <div class="anim-4 flex items-center gap-4 text-lg">
-      <span class="text-slate-500">Leading Tools:</span>
-      <span class="tag tag-cyan">ChatGPT</span>
-      <span class="tag tag-purple">GitHub Copilot</span>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 10: CHALLENGES -->
-<div class="slide" data-slide="9">
-  <div class="slide-number">10 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-rose anim-1 mb-6 inline-block">Challenges</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Key Challenges</h2>
-    <div class="anim-3 space-y-4">
-      <div class="card flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-        <div class="md:w-1/4">
-          <div class="flex items-center gap-2"><i data-lucide="shield-alert" style="width:22px;height:22px" class="text-rose-400"></i><span class="text-xl font-bold">Security Risks</span></div>
-        </div>
-        <div class="md:w-2/5 text-slate-400">Vulnerabilities to cyberattacks and data breaches</div>
-        <div class="md:w-1/3 text-green-400 text-base">→ Secure coding, audits, encryption</div>
-      </div>
-      <div class="card flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-        <div class="md:w-1/4">
-          <div class="flex items-center gap-2"><i data-lucide="bug" style="width:22px;height:22px" class="text-amber-400"></i><span class="text-xl font-bold">Software Bugs</span></div>
-        </div>
-        <div class="md:w-2/5 text-slate-400">Defects causing failures or unexpected behavior</div>
-        <div class="md:w-1/3 text-green-400 text-base">→ Testing protocols & code reviews</div>
-      </div>
-      <div class="card flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-        <div class="md:w-1/4">
-          <div class="flex items-center gap-2"><i data-lucide="clock" style="width:22px;height:22px" class="text-cyan-400"></i><span class="text-xl font-bold">Project Delays</span></div>
-        </div>
-        <div class="md:w-2/5 text-slate-400">Timeline overruns from scope creep or tech debt</div>
-        <div class="md:w-1/3 text-green-400 text-base">→ Agile planning, realistic milestones</div>
-      </div>
-      <div class="card flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-        <div class="md:w-1/4">
-          <div class="flex items-center gap-2"><i data-lucide="shuffle" style="width:22px;height:22px" class="text-purple-400"></i><span class="text-xl font-bold">Changing Requirements</span></div>
-        </div>
-        <div class="md:w-2/5 text-slate-400">Evolving stakeholder needs during development</div>
-        <div class="md:w-1/3 text-green-400 text-base">→ Flexible architectures, iterative delivery</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 11: CYBERSECURITY -->
-<div class="slide" data-slide="10">
-  <div class="slide-number">11 / 16</div>
-  <div class="max-w-5xl w-full">
-    <span class="tag tag-rose anim-1 mb-6 inline-block">Security</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Cybersecurity Essentials</h2>
-    <div class="anim-3 mb-10">
-      <p class="text-2xl text-slate-300 font-light leading-relaxed">
-        As software systems handle increasingly sensitive data, cybersecurity is a <span class="text-white font-medium">non-negotiable priority</span>.
+      <h1 class="anim-2 title-hero glow-cyan mb-xl">
+        Building the Future<br>with <span class="text-gradient">Software Engineering</span>
+      </h1>
+      <p class="anim-3 subtitle mb-2xl">
+        Presented By: <span class="text-white fw-medium">Asjad & Mahad Nawaz</span>
       </p>
-    </div>
-    <div class="anim-4 grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-      <div class="card text-center">
-        <i data-lucide="user-check" style="width:32px;height:32px" class="text-cyan-400 mx-auto mb-3"></i>
-        <div class="font-bold text-lg mb-1">User Privacy</div>
-        <div class="text-sm text-slate-500">Personal identifiers & behavioral data</div>
+      <div class="anim-4 flex-center gap-md text-muted text-lg">
+        <i data-lucide="calendar" style="width:18px;height:18px"></i>
+        May 20, 2026
       </div>
-      <div class="card text-center">
-        <i data-lucide="credit-card" style="width:32px;height:32px" class="text-amber-400 mx-auto mb-3"></i>
-        <div class="font-bold text-lg mb-1">Financial Data</div>
-        <div class="text-sm text-slate-500">Transaction records & payments</div>
-      </div>
-      <div class="card text-center">
-        <i data-lucide="lock" style="width:32px;height:32px" class="text-purple-400 mx-auto mb-3"></i>
-        <div class="font-bold text-lg mb-1">Personal Information</div>
-        <div class="text-sm text-slate-500">Health records, credentials</div>
-      </div>
-    </div>
-    <div class="anim-5 flex flex-wrap gap-6">
-      <div class="flex items-center gap-3"><i data-lucide="key-round" style="width:20px;height:20px" class="text-green-400"></i><span class="text-lg"><span class="font-semibold text-green-400">Encryption</span> <span class="text-slate-400">— Unreadable without keys</span></span></div>
-      <div class="flex items-center gap-3"><i data-lucide="fingerprint" style="width:20px;height:20px" class="text-cyan-400"></i><span class="text-lg"><span class="font-semibold text-cyan-400">Authentication</span> <span class="text-slate-400">— MFA, biometrics, tokens</span></span></div>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 12: FUTURE TRENDS -->
+<div class="slide" data-slide="1">
+  <div class="slide-scaler">
+    <div class="slide-number">02 / 16</div>
+    <div class="max-w-lg w-full">
+      <span class="tag tag-cyan anim-1 mb-xl">Overview</span>
+      <h2 class="anim-2 title-section mb-xl">Executive Summary</h2>
+      <p class="anim-3 subtitle mb-xl">
+        Software engineering drives modern technological innovation — from the software development lifecycle to emerging AI technologies and career opportunities in one of the world's <span class="text-cyan fw-medium">fastest-growing fields</span>.
+      </p>
+      <div class="anim-4 flex-wrap gap-sm">
+        <span class="tag tag-purple">Banking</span>
+        <span class="tag tag-green">Healthcare</span>
+        <span class="tag tag-amber">E-Commerce</span>
+        <span class="tag tag-cyan">AI</span>
+        <span class="tag tag-rose">Social Media</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="2">
+  <div class="slide-scaler">
+    <div class="slide-number">03 / 16</div>
+    <div class="max-w-lg w-full">
+      <span class="tag tag-purple anim-1 mb-xl">Introduction</span>
+      <h2 class="anim-2 title-section mb-xl">What is Software Engineering?</h2>
+      <p class="anim-3 subtitle mb-xl">
+        The systematic process of <span class="text-white fw-medium">designing, developing, testing,</span> and <span class="text-white fw-medium">maintaining</span> software systems to solve real-world problems efficiently.
+      </p>
+      <div class="anim-4 grid-4">
+        <div class="card text-center">
+          <div class="text-3xl fw-bold text-cyan mb-sm">01</div>
+          <div class="text-sm text-muted">Requirement Analysis</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-3xl fw-bold text-purple mb-sm">02</div>
+          <div class="text-sm text-muted">Architectural Design</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-3xl fw-bold text-green mb-sm">03</div>
+          <div class="text-sm text-muted">Quality Assurance</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-3xl fw-bold text-amber mb-sm">04</div>
+          <div class="text-sm text-muted">Maintenance Planning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="3">
+  <div class="slide-scaler">
+    <div class="slide-number">04 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-green anim-1 mb-xl">Impact</span>
+      <h2 class="anim-2 title-section mb-xl">Industry Impact</h2>
+      <div class="anim-3 flex-col">
+        <div class="table-row">
+          <div class="flex-row gap-sm"><i data-lucide="landmark" style="width:22px;height:22px" class="text-cyan"></i><span class="text-xl fw-bold">Banking</span></div>
+          <div class="text-lg text-muted">Secure transactions, mobile banking, fraud detection</div>
+        </div>
+        <div class="table-row">
+          <div class="flex-row gap-sm"><i data-lucide="heart-pulse" style="width:22px;height:22px" class="text-rose"></i><span class="text-xl fw-bold">Healthcare</span></div>
+          <div class="text-lg text-muted">Electronic health records, diagnostics, telemedicine</div>
+        </div>
+        <div class="table-row">
+          <div class="flex-row gap-sm"><i data-lucide="shopping-cart" style="width:22px;height:22px" class="text-amber"></i><span class="text-xl fw-bold">E-Commerce</span></div>
+          <div class="text-lg text-muted">Inventory management, payment gateways, recommendations</div>
+        </div>
+        <div class="table-row">
+          <div class="flex-row gap-sm"><i data-lucide="brain" style="width:22px;height:22px" class="text-purple"></i><span class="text-xl fw-bold">AI Applications</span></div>
+          <div class="text-lg text-muted">ML models, NLP, predictive analytics</div>
+        </div>
+        <div class="table-row">
+          <div class="flex-row gap-sm"><i data-lucide="message-circle" style="width:22px;height:22px" class="text-green"></i><span class="text-xl fw-bold">Social Media</span></div>
+          <div class="text-lg text-muted">Content delivery, real-time messaging, engagement algorithms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="4">
+  <div class="slide-scaler">
+    <div class="slide-number">05 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-amber anim-1 mb-xl">Evolution</span>
+      <h2 class="anim-2 title-section mb-xl">Then vs. Now</h2>
+      <div class="anim-3 grid-2 gap-xl">
+        <div class="card card-border-amber">
+          <div class="overline text-amber mb-md">1960s Era</div>
+          <ul class="list-spaced text-lg text-light">
+            <li class="list-item"><i data-lucide="x-circle" style="width:20px;height:20px" class="text-amber icon-box"></i>High error rates, limited debugging</li>
+            <li class="list-item"><i data-lucide="x-circle" style="width:20px;height:20px" class="text-amber icon-box"></i>Monolithic architectures</li>
+            <li class="list-item"><i data-lucide="x-circle" style="width:20px;height:20px" class="text-amber icon-box"></i>Hardware-constrained environments</li>
+            <li class="list-item"><i data-lucide="x-circle" style="width:20px;height:20px" class="text-amber icon-box"></i>Minimal abstraction layers</li>
+          </ul>
+        </div>
+        <div class="card card-border-cyan">
+          <div class="overline text-cyan mb-md">Modern Era</div>
+          <ul class="list-spaced text-lg text-light">
+            <li class="list-item"><i data-lucide="check-circle-2" style="width:20px;height:20px" class="text-cyan icon-box"></i>AI & ML integration</li>
+            <li class="list-item"><i data-lucide="check-circle-2" style="width:20px;height:20px" class="text-cyan icon-box"></i>Cloud & distributed systems</li>
+            <li class="list-item"><i data-lucide="check-circle-2" style="width:20px;height:20px" class="text-cyan icon-box"></i>Zero-trust cybersecurity</li>
+            <li class="list-item"><i data-lucide="check-circle-2" style="width:20px;height:20px" class="text-cyan icon-box"></i>CI/CD automated pipelines</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="5">
+  <div class="slide-scaler">
+    <div class="slide-number">06 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-cyan anim-1 mb-xl">Framework</span>
+      <h2 class="anim-2 title-section mb-xl">Development Life Cycle</h2>
+      <div class="anim-3 sdlc-grid">
+        <div class="sdlc-step">
+          <div class="text-cyan fw-bold text-sm mb-xs">PHASE 1</div>
+          <div class="text-xl fw-bold">Requirement Analysis</div>
+          <div class="text-sm text-darker mt-xs">Gathering functional requirements</div>
+        </div>
+        <div class="sdlc-step">
+          <div class="text-cyan fw-bold text-sm mb-xs">PHASE 2</div>
+          <div class="text-xl fw-bold">Planning</div>
+          <div class="text-sm text-darker mt-xs">Scope, resources, timelines</div>
+        </div>
+        <div class="sdlc-step">
+          <div class="text-purple fw-bold text-sm mb-xs">PHASE 3</div>
+          <div class="text-xl fw-bold">Design</div>
+          <div class="text-sm text-darker mt-xs">Architecture, database schemas</div>
+        </div>
+        <div class="sdlc-step">
+          <div class="text-purple fw-bold text-sm mb-xs">PHASE 4</div>
+          <div class="text-xl fw-bold">Development</div>
+          <div class="text-sm text-darker mt-xs">Writing code based on specifications</div>
+        </div>
+        <div class="sdlc-step">
+          <div class="text-green fw-bold text-sm mb-xs">PHASE 5</div>
+          <div class="text-xl fw-bold">Testing</div>
+          <div class="text-sm text-darker mt-xs">Unit, system, UAT tests</div>
+        </div>
+        <div class="sdlc-step">
+          <div class="text-green fw-bold text-sm mb-xs">PHASE 6</div>
+          <div class="text-xl fw-bold">Deployment</div>
+          <div class="text-sm text-darker mt-xs">Release to production</div>
+        </div>
+        <div class="sdlc-step" style="grid-column: 1 / -1;">
+          <div class="text-amber fw-bold text-sm mb-xs">PHASE 7</div>
+          <div class="text-xl fw-bold">Maintenance</div>
+          <div class="text-sm text-darker mt-xs">Support, optimization, updates</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="6">
+  <div class="slide-scaler">
+    <div class="slide-number">07 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-purple anim-1 mb-xl">Methodologies</span>
+      <h2 class="anim-2 title-section mb-xl">Development Approaches</h2>
+      <div class="anim-3 grid-3">
+        
+        <div class="card">
+          <div class="flex-row gap-md mb-md">
+            <div class="icon-box icon-box-md bg-cyan-light">
+              <i data-lucide="arrow-down" style="width:24px;height:24px" class="text-cyan"></i>
+            </div>
+            <h3 class="text-2xl fw-bold">Waterfall</h3>
+          </div>
+          <p class="text-muted text-base">Linear, sequential approach. Each phase completes before the next begins. Best for stable requirements.</p>
+        </div>
+        
+        <div class="card card-border-purple">
+          <div class="flex-row gap-md mb-md">
+            <div class="icon-box icon-box-md bg-purple-light">
+              <i data-lucide="refresh-cw" style="width:24px;height:24px" class="text-purple"></i>
+            </div>
+            <h3 class="text-2xl fw-bold">Agile</h3>
+          </div>
+          <p class="text-muted text-base">Iterative and incremental. Emphasizes flexibility, rapid delivery, and stakeholder feedback.</p>
+        </div>
+        
+        <div class="card card-border-green">
+          <div class="flex-row gap-md mb-md">
+            <div class="icon-box icon-box-md bg-green-light">
+              <i data-lucide="infinity" style="width:24px;height:24px" class="text-green"></i>
+            </div>
+            <h3 class="text-2xl fw-bold">DevOps</h3>
+          </div>
+          <p class="text-muted text-base">Integrates Dev & Ops teams. Automation and rapid deployment cycles reduce time-to-market.</p>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="7">
+  <div class="slide-scaler">
+    <div class="slide-number">08 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-green anim-1 mb-xl">Technology</span>
+      <h2 class="anim-2 title-section mb-xl">Core Tech Stack</h2>
+      <div class="anim-3 grid-3">
+        <div>
+          <div class="overline text-cyan mb-md">Frontend</div>
+          <div class="flex-col gap-sm">
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold text-slate-600">⟨/⟩</span><div><div class="fw-bold">HTML</div></div></div>
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold" style="color:#60a5fa">#</span><div><div class="fw-bold">CSS</div></div></div>
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold text-amber">JS</span><div><div class="fw-bold">JavaScript</div></div></div>
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold text-cyan">⚛</span><div><div class="fw-bold">React</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="overline text-purple mb-md">Backend</div>
+          <div class="flex-col gap-sm">
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold text-amber">Py</span><div><div class="fw-bold">Python</div></div></div>
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold text-rose">☕</span><div><div class="fw-bold">Java</div></div></div>
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold text-green">n.</span><div><div class="fw-bold">Node.js</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="overline text-green mb-md">Database</div>
+          <div class="flex-col gap-sm">
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold" style="color:#3b82f6">SQL</span><div><div class="fw-bold">MySQL</div></div></div>
+            <div class="card flex-row gap-md"><span class="text-2xl fw-bold" style="color:#22c55e">MDB</span><div><div class="fw-bold">MongoDB</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="8">
+  <div class="slide-scaler">
+    <div class="slide-number">09 / 16</div>
+    <div class="max-w-lg w-full">
+      <span class="tag tag-cyan anim-1 mb-xl">AI Revolution</span>
+      <h2 class="anim-2 title-section mb-xl">AI in Software Development</h2>
+      <div class="anim-3 grid-2 mb-xl">
+        <div class="card">
+          <i data-lucide="code-2" style="width:28px;height:28px" class="text-cyan mb-md"></i>
+          <h3 class="text-xl fw-bold mb-sm">Code Generation</h3>
+          <p class="text-muted">AI-powered boilerplate and accelerated velocity</p>
+        </div>
+        <div class="card">
+          <i data-lucide="bug" style="width:28px;height:28px" class="text-rose mb-md"></i>
+          <h3 class="text-xl fw-bold mb-sm">Bug Detection</h3>
+          <p class="text-muted">Automated vulnerability error identification</p>
+        </div>
+        <div class="card">
+          <i data-lucide="test-tubes" style="width:28px;height:28px" class="text-green mb-md"></i>
+          <h3 class="text-xl fw-bold mb-sm">Test Automation</h3>
+          <p class="text-muted">Intelligent test generation optimization</p>
+        </div>
+        <div class="card">
+          <i data-lucide="message-square" style="width:28px;height:28px" class="text-purple mb-md"></i>
+          <h3 class="text-xl fw-bold mb-sm">Chatbot Dev</h3>
+          <p class="text-muted">NLP frameworks for conversational UI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="9">
+  <div class="slide-scaler">
+    <div class="slide-number">10 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-rose anim-1 mb-xl">Challenges</span>
+      <h2 class="anim-2 title-section mb-xl">Key Challenges</h2>
+      <div class="anim-3 layout-challenges">
+        <div class="card challenge-row">
+          <div class="challenge-col-1 flex-row gap-sm"><i data-lucide="shield-alert" style="width:22px;height:22px" class="text-rose"></i><span class="text-xl fw-bold">Security Risks</span></div>
+          <div class="challenge-col-2 text-muted">Vulnerabilities to cyberattacks and data breaches</div>
+          <div class="challenge-col-3 text-green text-base">→ Secure coding</div>
+        </div>
+        <div class="card challenge-row">
+          <div class="challenge-col-1 flex-row gap-sm"><i data-lucide="bug" style="width:22px;height:22px" class="text-amber"></i><span class="text-xl fw-bold">Software Bugs</span></div>
+          <div class="challenge-col-2 text-muted">Defects causing failures or unexpected behavior</div>
+          <div class="challenge-col-3 text-green text-base">→ Testing protocols</div>
+        </div>
+        <div class="card challenge-row">
+          <div class="challenge-col-1 flex-row gap-sm"><i data-lucide="clock" style="width:22px;height:22px" class="text-cyan"></i><span class="text-xl fw-bold">Project Delays</span></div>
+          <div class="challenge-col-2 text-muted">Timeline overruns from scope creep or tech debt</div>
+          <div class="challenge-col-3 text-green text-base">→ Agile planning</div>
+        </div>
+        <div class="card challenge-row">
+          <div class="challenge-col-1 flex-row gap-sm"><i data-lucide="shuffle" style="width:22px;height:22px" class="text-purple"></i><span class="text-xl fw-bold">Changing Reqs</span></div>
+          <div class="challenge-col-2 text-muted">Evolving stakeholder needs during development</div>
+          <div class="challenge-col-3 text-green text-base">→ Flexible structure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="10">
+  <div class="slide-scaler">
+    <div class="slide-number">11 / 16</div>
+    <div class="max-w-lg w-full">
+      <span class="tag tag-rose anim-1 mb-xl">Security</span>
+      <h2 class="anim-2 title-section mb-xl">Cybersecurity Essentials</h2>
+      <div class="anim-4 grid-3 mb-xl">
+        <div class="card text-center">
+          <i data-lucide="user-check" style="width:32px;height:32px" class="text-cyan mb-md mx-auto"></i>
+          <div class="fw-bold text-lg mb-sm">User Privacy</div>
+          <div class="text-sm text-darker">Identifiers & data</div>
+        </div>
+        <div class="card text-center">
+          <i data-lucide="credit-card" style="width:32px;height:32px" class="text-amber mb-md mx-auto"></i>
+          <div class="fw-bold text-lg mb-sm">Financial Data</div>
+          <div class="text-sm text-darker">Transaction records</div>
+        </div>
+        <div class="card text-center">
+          <i data-lucide="lock" style="width:32px;height:32px" class="text-purple mb-md mx-auto"></i>
+          <div class="fw-bold text-lg mb-sm">Personal Info</div>
+          <div class="text-sm text-darker">Health records</div>
+        </div>
+      </div>
+      <div class="anim-5 flex-wrap gap-lg">
+        <div class="flex-row gap-sm"><i data-lucide="key-round" style="width:20px;height:20px" class="text-green"></i><span class="text-lg"><span class="fw-bold text-green">Encryption</span> <span class="text-muted">— Unreadable without keys</span></span></div>
+        <div class="flex-row gap-sm"><i data-lucide="fingerprint" style="width:20px;height:20px" class="text-cyan"></i><span class="text-lg"><span class="fw-bold text-cyan">Authentication</span> <span class="text-muted">— Tokens, Biometrics</span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="slide" data-slide="11">
-  <div class="slide-number">12 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-purple anim-1 mb-6 inline-block">Future</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10 glow-purple">Future Trends</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-5 gap-4">
-      <div class="card text-center">
-        <div class="text-4xl mb-3">🤖</div>
-        <div class="font-bold text-base mb-1">AI</div>
-        <div class="text-xs text-slate-500">Autonomous systems, generative AI, intelligent automation</div>
-      </div>
-      <div class="card text-center">
-        <div class="text-4xl mb-3">⛓️</div>
-        <div class="font-bold text-base mb-1">Blockchain</div>
-        <div class="text-xs text-slate-500">Decentralized apps, smart contracts, distributed ledgers</div>
-      </div>
-      <div class="card text-center">
-        <div class="text-4xl mb-3">📡</div>
-        <div class="font-bold text-base mb-1">IoT</div>
-        <div class="text-xs text-slate-500">Connected devices, edge computing architectures</div>
-      </div>
-      <div class="card text-center">
-        <div class="text-4xl mb-3">⚛️</div>
-        <div class="font-bold text-base mb-1">Quantum</div>
-        <div class="text-xs text-slate-500">Next-gen computational power for complex problems</div>
-      </div>
-      <div class="card text-center">
-        <div class="text-4xl mb-3">🦾</div>
-        <div class="font-bold text-base mb-1">Robotics</div>
-        <div class="text-xs text-slate-500">Software-driven automation in manufacturing & healthcare</div>
+  <div class="slide-scaler">
+    <div class="slide-number">12 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-purple anim-1 mb-xl">Future</span>
+      <h2 class="anim-2 title-section glow-purple mb-xl">Future Trends</h2>
+      <div class="anim-3 grid-5">
+        <div class="card text-center">
+          <div class="text-4xl mb-md">🤖</div>
+          <div class="fw-bold text-base mb-xs">AI</div>
+          <div class="text-xs text-darker">Generative models</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-md">⛓️</div>
+          <div class="fw-bold text-base mb-xs">Blockchain</div>
+          <div class="text-xs text-darker">Smart contracts</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-md">📡</div>
+          <div class="fw-bold text-base mb-xs">IoT</div>
+          <div class="text-xs text-darker">Edge computing</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-md">⚛️</div>
+          <div class="fw-bold text-base mb-xs">Quantum</div>
+          <div class="text-xs text-darker">Computational leaps</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl mb-md">🦾</div>
+          <div class="fw-bold text-base mb-xs">Robotics</div>
+          <div class="text-xs text-darker">Automation</div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 13: CAREERS -->
 <div class="slide" data-slide="12">
-  <div class="slide-number">13 / 16</div>
-  <div class="max-w-6xl w-full">
-    <span class="tag tag-green anim-1 mb-6 inline-block">Careers</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">Career Opportunities</h2>
-    <div class="anim-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="card flex items-start gap-4">
-        <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="code-2" style="width:20px;height:20px" class="text-cyan-400"></i></div>
-        <div><div class="font-bold text-lg">Software Developer</div><div class="text-sm text-slate-500 mt-1">Designs & builds application logic and system features</div></div>
-      </div>
-      <div class="card flex items-start gap-4">
-        <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="brain" style="width:20px;height:20px" class="text-purple-400"></i></div>
-        <div><div class="font-bold text-lg">AI Engineer</div><div class="text-sm text-slate-500 mt-1">Develops ML models and intelligent architectures</div></div>
-      </div>
-      <div class="card flex items-start gap-4">
-        <div class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="shield" style="width:20px;height:20px" class="text-rose-400"></i></div>
-        <div><div class="font-bold text-lg">Cybersecurity Analyst</div><div class="text-sm text-slate-500 mt-1">Threat detection & organizational protection</div></div>
-      </div>
-      <div class="card flex items-start gap-4">
-        <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="layers" style="width:20px;height:20px" class="text-green-400"></i></div>
-        <div><div class="font-bold text-lg">Full Stack Developer</div><div class="text-sm text-slate-500 mt-1">Manages frontend & backend development</div></div>
-      </div>
-      <div class="card flex items-start gap-4">
-        <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0"><i data-lucide="cloud" style="width:20px;height:20px" class="text-amber-400"></i></div>
-        <div><div class="font-bold text-lg">Cloud Engineer</div><div class="text-sm text-slate-500 mt-1">Architects & maintains cloud infrastructure</div></div>
+  <div class="slide-scaler">
+    <div class="slide-number">13 / 16</div>
+    <div class="max-w-md w-full">
+      <span class="tag tag-green anim-1 mb-xl">Careers</span>
+      <h2 class="anim-2 title-section mb-xl">Career Opportunities</h2>
+      <div class="anim-3 grid-3">
+        <div class="card flex-row align-start gap-md">
+          <div class="icon-box icon-box-sm bg-cyan-light"><i data-lucide="code-2" style="width:20px;height:20px" class="text-cyan"></i></div>
+          <div><div class="fw-bold text-lg">Software Developer</div></div>
+        </div>
+        <div class="card flex-row align-start gap-md">
+          <div class="icon-box icon-box-sm bg-purple-light"><i data-lucide="brain" style="width:20px;height:20px" class="text-purple"></i></div>
+          <div><div class="fw-bold text-lg">AI Engineer</div></div>
+        </div>
+        <div class="card flex-row align-start gap-md">
+          <div class="icon-box icon-box-sm bg-rose-light"><i data-lucide="shield" style="width:20px;height:20px" class="text-rose"></i></div>
+          <div><div class="fw-bold text-lg">Cybersecurity Analyst</div></div>
+        </div>
+        <div class="card flex-row align-start gap-md">
+          <div class="icon-box icon-box-sm bg-green-light"><i data-lucide="layers" style="width:20px;height:20px" class="text-green"></i></div>
+          <div><div class="fw-bold text-lg">Full Stack Developer</div></div>
+        </div>
+        <div class="card flex-row align-start gap-md">
+          <div class="icon-box icon-box-sm bg-amber-light"><i data-lucide="cloud" style="width:20px;height:20px" class="text-amber"></i></div>
+          <div><div class="fw-bold text-lg">Cloud Engineer</div></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 14: CASE STUDY -->
 <div class="slide" data-slide="13">
-  <div class="slide-number">14 / 16</div>
-  <div class="max-w-5xl w-full">
-    <span class="tag tag-cyan anim-1 mb-6 inline-block">Case Study</span>
-    <h2 class="anim-2 text-5xl md:text-6xl font-bold tracking-tight mb-10">AI Healthcare System</h2>
-    <p class="anim-3 text-xl text-slate-400 font-light mb-10">A practical implementation demonstrating how SE principles directly enhance human life.</p>
-    <div class="anim-4 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="card text-center" style="border-color:rgba(6,182,212,0.2)">
-        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="stethoscope" style="width:28px;height:28px" class="text-cyan-400"></i>
+  <div class="slide-scaler">
+    <div class="slide-number">14 / 16</div>
+    <div class="max-w-lg w-full">
+      <span class="tag tag-cyan anim-1 mb-xl">Case Study</span>
+      <h2 class="anim-2 title-section mb-xl">AI Healthcare System</h2>
+      <p class="anim-3 text-xl text-muted fw-light mb-xl">A practical implementation demonstrating how SE principles directly enhance human life.</p>
+      <div class="anim-4 grid-3">
+        
+        <div class="card flex-col-center text-center card-border-cyan">
+          <div class="icon-box icon-box-lg bg-cyan-light mb-md">
+            <i data-lucide="stethoscope" style="width:28px;height:28px" class="text-cyan"></i>
+          </div>
+          <h3 class="text-xl fw-bold mb-sm">Analyze Symptoms</h3>
+          <p class="text-sm text-darker">NLP processing with medical knowledge graphs</p>
         </div>
-        <h3 class="text-xl font-bold mb-2">Analyze Symptoms</h3>
-        <p class="text-sm text-slate-500">NLP processing with medical knowledge graphs</p>
-      </div>
-      <div class="card text-center" style="border-color:rgba(168,85,247,0.2)">
-        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="database" style="width:28px;height:28px" class="text-purple-400"></i>
+        
+        <div class="card flex-col-center text-center card-border-purple">
+          <div class="icon-box icon-box-lg bg-purple-light mb-md">
+            <i data-lucide="database" style="width:28px;height:28px" class="text-purple"></i>
+          </div>
+          <h3 class="text-xl fw-bold mb-sm">Store Patient Data</h3>
+          <p class="text-sm text-darker">HIPAA-compliant EHR with role-based access</p>
         </div>
-        <h3 class="text-xl font-bold mb-2">Store Patient Data</h3>
-        <p class="text-sm text-slate-500">HIPAA-compliant EHR with role-based access</p>
-      </div>
-      <div class="card text-center" style="border-color:rgba(74,222,128,0.2)">
-        <div class="w-14 h-14 rounded-2xl bg-green-500/10 flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="user-check" style="width:28px;height:28px" class="text-green-400"></i>
+        
+        <div class="card flex-col-center text-center card-border-green">
+          <div class="icon-box icon-box-lg bg-green-light mb-md">
+            <i data-lucide="user-check" style="width:28px;height:28px" class="text-green"></i>
+          </div>
+          <h3 class="text-xl fw-bold mb-sm">Assist Doctors</h3>
+          <p class="text-sm text-darker">Diagnostic recommendations & treatment suggestions</p>
         </div>
-        <h3 class="text-xl font-bold mb-2">Assist Doctors</h3>
-        <p class="text-sm text-slate-500">Diagnostic recommendations & treatment suggestions</p>
+        
       </div>
     </div>
   </div>
 </div>
 
-<!-- SLIDE 15: CONCLUSION -->
 <div class="slide" data-slide="14">
-  <div class="slide-number">15 / 16</div>
-  <div class="max-w-5xl w-full text-center">
-    <span class="tag tag-purple anim-1 mb-6 inline-block">Conclusion</span>
-    <h2 class="anim-2 text-5xl md:text-7xl font-bold tracking-tight mb-10 glow-cyan">Technology becomes powerful when it solves <span style="background:linear-gradient(90deg,#06b6d4,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">real-world problems</span>.</h2>
-    <p class="anim-3 text-xl md:text-2xl text-slate-400 font-light leading-relaxed max-w-4xl mx-auto mb-10">
-      From the error-prone environments of the 1960s to today's AI-augmented, cloud-native ecosystems — success requires technical proficiency, security commitment, and mastery of collaborative methodologies.
-    </p>
-    <div class="anim-4 flex flex-wrap justify-center gap-3">
-      <span class="tag tag-cyan">Quantum Computing</span>
-      <span class="tag tag-purple">Blockchain</span>
-      <span class="tag tag-green">Advanced Robotics</span>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 16: THANK YOU -->
-<div class="slide" data-slide="15">
-  <div class="slide-number">16 / 16</div>
-  <div class="text-center max-w-4xl">
-    <div class="anim-1 mb-8">
-      <div class="w-20 h-20 rounded-3xl mx-auto flex items-center justify-center" style="background:linear-gradient(135deg,rgba(6,182,212,0.2),rgba(168,85,247,0.2));border:1px solid rgba(255,255,255,0.1)">
-        <i data-lucide="check-circle-2" style="width:40px;height:40px" class="text-cyan-400"></i>
+  <div class="slide-scaler">
+    <div class="slide-number">15 / 16</div>
+    <div class="max-w-lg w-full text-center">
+      <span class="tag tag-purple anim-1 mb-xl">Conclusion</span>
+      <h2 class="anim-2 title-hero glow-cyan mb-xl" style="font-size: 3.5rem;">Technology becomes powerful when it solves <span class="text-gradient">real-world problems</span>.</h2>
+      <p class="anim-3 subtitle mx-auto mb-xl max-w-sm">
+        From the error-prone environments of the 1960s to today's AI-augmented ecosystems — success requires technical proficiency, security commitment, and mastery of methodologies.
+      </p>
+      <div class="anim-4 flex-center flex-wrap gap-sm">
+        <span class="tag tag-cyan">Quantum Computing</span>
+        <span class="tag tag-purple">Blockchain</span>
+        <span class="tag tag-green">Advanced Robotics</span>
       </div>
     </div>
-    <h2 class="anim-2 text-6xl md:text-8xl font-bold tracking-tight mb-6 glow-cyan">Thank You</h2>
-    <p class="anim-3 text-2xl text-slate-400 font-light mb-12">Questions & Discussion</p>
-    <div class="anim-4 flex items-center justify-center gap-8 text-slate-500">
-      <div class="flex items-center gap-2"><i data-lucide="users" style="width:18px;height:18px"></i><span class="text-lg">Asjad & Mahad Nawaz</span></div>
-      <div class="w-1 h-1 rounded-full bg-slate-600"></div>
-      <div class="flex items-center gap-2"><i data-lucide="calendar" style="width:18px;height:18px"></i><span class="text-lg">May 20, 2026</span></div>
-    </div>
   </div>
 </div>
 
-<!-- ==================== SCRIPTS ==================== -->
+<div class="slide" data-slide="15">
+  <div class="slide-scaler">
+    <div class="slide-number">16 / 16</div>
+    
+    <div class="flex-col-center w-full">
+      <div class="anim-1 mb-xl">
+        <div class="icon-box icon-box-lg mx-auto bg-cyan-light" style="border:1px solid rgba(255,255,255,0.1)">
+          <i data-lucide="check-circle-2" style="width:32px;height:32px" class="text-cyan"></i>
+        </div>
+      </div>
+      
+      <h2 class="anim-2 title-hero glow-cyan mb-lg text-center">Thank You</h2>
+      <p class="anim-3 text-2xl text-muted fw-light mb-2xl text-center">Questions & Discussion</p>
+      
+      <div class="anim-4 flex-row flex-wrap flex-center gap-xl text-darker">
+        <div class="flex-row flex-center gap-sm">
+          <i data-lucide="users" style="width:18px;height:18px"></i>
+          <span class="text-lg text-white">Asjad & Mahad Nawaz</span>
+        </div>
+        <div style="width:4px;height:4px;border-radius:50%;background:var(--slate-600)" class="separator-dot"></div>
+        <div class="flex-row flex-center gap-sm">
+          <i data-lucide="calendar" style="width:18px;height:18px"></i>
+          <span class="text-lg">May 20, 2026</span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
 <script>
   const slides = document.querySelectorAll('.slide');
   const totalSlides = slides.length;
@@ -672,7 +846,11 @@
   for (let i = 0; i < totalSlides; i++) {
     const dot = document.createElement('button');
     dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
-    dot.addEventListener('click', () => goToSlide(i));
+    // Dots will slide based on screen orientation
+    dot.addEventListener('click', () => {
+      const axis = window.innerHeight > window.innerWidth ? 'y' : 'x';
+      goToSlide(i, axis);
+    });
     dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
     dotsContainer.appendChild(dot);
   }
@@ -685,28 +863,38 @@
     });
   }
 
-  function goToSlide(index) {
+  // ── Multi-Axis Animation Engine ────────────────────────────────────────
+  function goToSlide(index, axis = 'x') {
     if (isAnimating || index === currentSlide || index < 0 || index >= totalSlides) return;
+    
     isAnimating = true;
     const direction = index > currentSlide ? 1 : -1;
     const current = slides[currentSlide];
     const next = slides[index];
 
+    // Determine transformation string based on the active axis
+    const dist = 60; // Travel distance in pixels
+    const transformProp = axis === 'y' ? 'translateY' : 'translateX';
+
+    // Slide out current
     current.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-    current.style.transform = `translateX(${-60 * direction}px)`;
+    current.style.transform = `${transformProp}(${-dist * direction}px)`;
     current.style.opacity = '0';
     current.classList.remove('active');
 
+    // Prep next slide offscreen
     next.style.transition = 'none';
-    next.style.transform = `translateX(${60 * direction}px)`;
+    next.style.transform = `${transformProp}(${dist * direction}px)`;
     next.style.opacity = '0';
 
+    // Trigger animation frame to slide in next
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         next.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-        next.style.transform = 'translateX(0)';
+        next.style.transform = `${transformProp}(0)`;
         next.style.opacity = '1';
         next.classList.add('active');
+        
         currentSlide = index;
         updateProgress();
         setTimeout(() => { isAnimating = false; }, 420);
@@ -714,26 +902,111 @@
     });
   }
 
-  function nextSlide() { goToSlide(currentSlide + 1); }
-  function prevSlide() { goToSlide(currentSlide - 1); }
+  function nextSlide(axis = 'x') { goToSlide(currentSlide + 1, axis); }
+  function prevSlide(axis = 'x') { goToSlide(currentSlide - 1, axis); }
 
+  // ── Keyboard Support (Up/Down/Left/Right) ──────────────────────────────
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
-    if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
-    if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1); }
+    // Horizontal Keys
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide('x'); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide('x'); }
+    
+    // Vertical Keys
+    if (e.key === 'ArrowDown') { e.preventDefault(); nextSlide('y'); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); prevSlide('y'); }
+    
+    // Jump Keys
+    if (e.key === 'Home') { e.preventDefault(); goToSlide(0, 'x'); }
+    if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1, 'x'); }
   });
 
-  // Touch support
+  // ── Omnidirectional Swipe Support ───────────────────────────────────────
   let touchStartX = 0;
-  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
-  document.addEventListener('touchend', (e) => {
-    const diff = touchStartX - e.changedTouches[0].screenX;
-    if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
-  });
+  let touchStartY = 0;
+  let touchEndX = 0;
+  let touchEndY = 0;
 
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    touchEndY = e.changedTouches[0].screenY;
+    handleSwipe();
+  }, { passive: true });
+
+  function handleSwipe() {
+    const diffX = touchStartX - touchEndX;
+    const diffY = touchStartY - touchEndY;
+    
+    const absX = Math.abs(diffX);
+    const absY = Math.abs(diffY);
+    
+    // Require a minimum swipe distance of 50px
+    if (Math.max(absX, absY) > 50) { 
+      // Compare X and Y to determine swipe axis
+      if (absX > absY) {
+        // User swiped mostly horizontally
+        if (diffX > 0) nextSlide('x'); // Swiped left -> next
+        else prevSlide('x');           // Swiped right -> prev
+      } else {
+        // User swiped mostly vertically
+        if (diffY > 0) nextSlide('y'); // Swiped up -> next
+        else prevSlide('y');           // Swiped down -> prev
+      }
+    }
+  }
+
+  // Initialize
   updateProgress();
   lucide.createIcons();
+  
+  // Set initial base state for slide 1 so it doesn't jump
+  slides[0].style.transform = 'translateX(0) translateY(0)';
+
+  // ── Smart Aspect Ratio Scaling Engine (19.5:9 / 16:9) ───────────────────
+  function scaleSlides() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const scalers = document.querySelectorAll('.slide-scaler');
+    
+    // Default 16:9 Landscape Dimensions
+    let baseW = 1280;
+    let baseH = 720;
+
+    // Flip to 19.5:9 Portrait Dimensions if the screen is taller than it is wide.
+    // 720 * (19.5 / 9) = 1560.
+    if (vh > vw) {
+      baseW = 720;
+      baseH = 1560;
+    }
+
+    // Calculate scale factor to perfectly center and fit the engine into ANY screen
+    const scale = Math.min((vw - 16) / baseW, (vh - 16) / baseH);
+    
+    scalers.forEach(el => {
+      el.style.transform = `scale(${scale})`;
+      el.style.width = `${baseW}px`;
+      el.style.height = `${baseH}px`;
+      
+      // Keep it dead center
+      el.style.position = 'absolute';
+      el.style.left = '50%';
+      el.style.top = '50%';
+      el.style.marginLeft = `-${baseW / 2}px`;
+      el.style.marginTop = `-${baseH / 2}px`;
+    });
+  }
+
+  window.addEventListener('resize', scaleSlides);
+  window.addEventListener('orientationchange', () => {
+    setTimeout(scaleSlides, 100); 
+  });
+  
+  // Initial run
+  scaleSlides();
 </script>
 
 </body>
